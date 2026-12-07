@@ -382,6 +382,24 @@ admin.site.register(Videopublishers, VideopublishersAdmin)
 
 
 class NewsAdmin(ModelAdmin):
+    class NewsAdminForm(forms.ModelForm):
+        imageurl = forms.CharField(
+            label='Image URL',
+            required=False,
+            widget=forms.URLInput,
+            help_text='URL of the image shown with this news story.',
+        )
+
+        class Meta:
+            model = News
+            fields = '__all__'
+            labels = {
+                'categoryid': 'Category',
+                'divisionid': 'Division',
+                'topic': 'Topic',
+            }
+
+    form = NewsAdminForm
     list_display = ['id', 'title', 'source', 'timestamp', 'score']
     actions_row = ['compose_push']
     list_per_page = 25
@@ -393,6 +411,12 @@ class NewsAdmin(ModelAdmin):
     fieldsets = (
         (None, {
             'fields': ('title', 'source', 'summary'),
+        }),
+        ('Image', {
+            'fields': ('imageurl',),
+        }),
+        ('Classification', {
+            'fields': ('categoryid', 'topic', 'divisionid'),
         }),
         ('Metadata', {
             'fields': ('timestamp', 'score'),
